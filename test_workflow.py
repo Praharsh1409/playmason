@@ -32,7 +32,7 @@ class Workflow(unittest.TestCase):
         self.brief = self.project / "brief.md"
         self.brief.write_text(BRIEF, encoding="utf-8")
         self.clients = [self.project / folder / "skills" for folder in (".agents", ".claude")]
-        self.outputs = [client / "game-build/SKILL.md" for client in self.clients]
+        self.outputs = [client / "questkiln-build/SKILL.md" for client in self.clients]
 
     def invoke(self, *args, success=True):
         result = subprocess.run([sys.executable, *args], cwd=self.project, capture_output=True)
@@ -42,7 +42,7 @@ class Workflow(unittest.TestCase):
         install = (ROOT / "install.py", ".")
         self.invoke(*install)
         self.invoke(*install)
-        activate = (self.clients[1] / "game-director/activate.py", self.brief)
+        activate = (self.clients[1] / "questkiln/activate.py", self.brief)
         self.invoke(*activate, success=False)
         self.brief.write_text("## Vision", encoding="utf-8")
         self.invoke(*activate, "--approved", success=False)
@@ -67,12 +67,12 @@ class Workflow(unittest.TestCase):
     def test_single(self):
         for name, client in zip(("codex", "claude"), self.clients):
             self.invoke(ROOT / "install.py", ".", "--client", name)
-            self.assertFalse((client / "game-build").exists())
+            self.assertFalse((client / "questkiln-build").exists())
             options = [] if name == "codex" else ["--client", name]
-            self.invoke(client / "game-director/activate.py", self.brief, "--approved", *options)
+            self.invoke(client / "questkiln/activate.py", self.brief, "--approved", *options)
             if name == "codex":
                 self.assertFalse(self.outputs[1].exists())
-            self.assertTrue((client / "game-build/SKILL.md").exists())
+            self.assertTrue((client / "questkiln-build/SKILL.md").exists())
 
 
 if __name__ == "__main__":

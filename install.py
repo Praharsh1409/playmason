@@ -6,7 +6,7 @@ import tempfile
 
 
 def install(project, client):
-    source = Path(__file__).resolve().parent / "game-director"
+    source = Path(__file__).resolve().parent / "questkiln"
     roots = {"codex": ".agents", "claude": ".claude"}
     project = project.resolve(strict=True)
     targets = []
