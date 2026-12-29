@@ -1,13 +1,11 @@
-"""Install the QuestKiln skill suite into a game project with Python 3.9+."""
+"""Install the PlayMason skill suite into a game project with Python 3.9+."""
 import argparse
 import hashlib
 from pathlib import Path
 import shutil
 import tempfile
 
-RECEIPT = ".questkiln-install"
-# Pre-suite installs had no receipt. This is the fingerprint of release 5db1f2c.
-LEGACY_CORE = "54bc2b49c91c669e6f038003bf80fffb2c4d4dc19ef2bc2e96e4f75ff3e9c74d"
+RECEIPT = ".playmason-install"
 
 
 def fingerprint(folder):
@@ -23,7 +21,7 @@ def fingerprint(folder):
 
 def install(project, client):
     root = Path(__file__).resolve().parent
-    sources = [root / "questkiln", *sorted(
+    sources = [root / "playmason", *sorted(
         skill.parent for skill in (root / "specialists").glob("*/SKILL.md")
     )]
     packages = [(source, fingerprint(source)) for source in sources]
@@ -46,13 +44,12 @@ def install(project, client):
             if current is not None:
                 receipt = target / RECEIPT
                 managed = receipt.is_file() and receipt.read_bytes() == (current + "\n").encode()
-                legacy = source.name == "questkiln" and current == LEGACY_CORE
-                if not (managed or legacy):
+                if not managed:
                     raise SystemExit(f"Existing skill has local changes or is unmanaged: {target}")
             targets.append((source, target, expected, current))
     for source, target, expected, current in targets:
         target.parent.mkdir(parents=True, exist_ok=True)
-        stage_root = Path(tempfile.mkdtemp(prefix=".questkiln-", dir=target.parent))
+        stage_root = Path(tempfile.mkdtemp(prefix=".playmason-", dir=target.parent))
         stage = stage_root / "incoming"
         backup = stage_root / "previous"
         try:
