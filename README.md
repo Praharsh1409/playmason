@@ -1,6 +1,6 @@
 # QuestKiln
 
-Describe a game in everyday language. QuestKiln interviews you, turns your answers into a production prompt and installs a build skill for your project once you approve the design.
+Describe a game in everyday language or use a specialist to build one part of an existing game. QuestKiln interviews you, turns your answers into a production plan and installs a build skill for your project once you approve the design.
 
 > I want a realistic mountain rescue game. I want to feel lost in the snow, but I don't want combat.
 
@@ -15,12 +15,24 @@ git clone https://github.com/Praharsh1409/questkiln.git ../questkiln
 python ../questkiln/install.py .
 ~~~
 
-Use python3 if needed. Append `--client claude` or `--client codex` for one client and tell the agent to keep that choice when it activates the build. By default the installer copies the interview skill into both project skill directories. It leaves existing project instructions alone. Open a fresh session in your project.
+Use `python3` if needed. Append `--client claude` or `--client codex` for one client and tell the agent to keep that choice when it activates the build. The default installs the interview skill and all 25 specialists into both project skill directories. Open a fresh session in your project.
 
-| Client | Start your brief | Continue an approved build |
+| Task | Codex | Claude Code |
 | --- | --- | --- |
-| Claude Code | `/questkiln I want a mountain rescue game` | `/questkiln-build` |
-| Codex | `$questkiln I want a mountain rescue game` | `$questkiln-build` |
+| Start a design interview | `$questkiln` | `/questkiln` |
+| Plan a whole game or release milestone | `$questkiln-game-plan` | `/questkiln-game-plan` |
+| Add a specific feature, such as combat | `$questkiln-combat` | `/questkiln-combat` |
+| Continue an approved build | `$questkiln-build` | `/questkiln-build` |
+
+## Choose a specialist
+
+Use a specialist on its own with a plain-language request. For example, `$questkiln-vfx add a snow gust that fades without obscuring the HUD` or `/questkiln-save add checkpoints that preserve the rescue objective`. For a whole-game build, QuestKiln uses the specialists that fit each approved milestone.
+
+- **Design and gameplay** cover game planning, core loops, combat, NPC AI, narrative, progression, levels, and open worlds.
+- **Art and movement** cover graphics, assets, VFX, audio, animation, locomotion, and physics.
+- **Player and production systems** cover UI, input, accessibility, saves, multiplayer, localization, editor tools, performance, playtesting, and release.
+
+See the [complete command catalog](questkiln/specialists.md) for all 25 specialists.
 
 ## From idea to playable build
 
@@ -32,6 +44,10 @@ Use python3 if needed. Append `--client claude` or `--client codex` for one clie
 Use questkiln again to revise the design. The activation script checks for manual edits before replacing a generated skill. Review project files before sharing them because they contain your game concept.
 
 The workflow covers small games through streamed open worlds, high-poly source art, animation, performance checks and 8K stills. The scripts use Python's standard library. You supply the coding assistant, engine, hardware and assets. The skill favors free tools. Assistant access can carry costs. Large games require iterative development and testing.
+
+## Update an existing QuestKiln project
+
+Pull the latest changes in your QuestKiln checkout and rerun the installer from the game project. It updates intact QuestKiln installs and reports locally edited files that need review. Generated build skills are project-specific. To add specialist routing to an existing build, ask QuestKiln to refresh the build skill from your current approved brief using activation's `--revise` option.
 
 ## Moving from Game Director
 

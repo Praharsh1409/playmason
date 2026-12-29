@@ -21,6 +21,8 @@ Resolve the following as relevant, in order of impact.
 4. Agree on required features, explicit exclusions, quality references, hardware, target frame rate and resolution, accessibility, audio, budget, engine and deliverable. Translate "AAA" into visible tests such as stable shadows during a pan or planted feet on stairs. Read production.md for large worlds, realism, animation or 8K output. Default to free local tools and assets with appropriate rights.
 5. When constraints conflict, explain the concrete tradeoff and ask which takes priority. Preserve the full requested goal alongside an initial playable milestone. Revisit dependent answers after changes.
 
+Read [the specialist catalog](specialists.md) when turning the design into milestones. Name the specialists each milestone needs and specify their handoffs. A stealth mission might use level design, NPC AI, audio and playtesting. Remove features outside the agreed scope.
+
 ## Review and install
 
 Write the complete proposed prompt in chat using these exact level-two Markdown headings. Fill each section with project-specific decisions in plain language.
@@ -38,3 +40,5 @@ Ask what feels wrong or whether they approve this exact version for building. Tr
 After approval save the approved Markdown verbatim in a new project file, for example game-brief-v1.md. From the project root run Python on activate.py beside this SKILL.md with the brief path and --approved. Default to both clients. Respect a single-client preference with --client claude or --client codex. For revisions use a new filename and add --revise after approval. Verify the printed paths. Never replace unrelated skills.
 
 If the user requested a build, immediately read the generated questkiln-build/SKILL.md and follow it in the current session. Otherwise return the brief and invocation. For later changes, reconcile scope with the approved version before resuming.
+
+For a focused feature request, use the matching specialist directly. A separate interview is useful only when the user requests a broader change to the approved design.

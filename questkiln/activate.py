@@ -17,6 +17,13 @@ Read the approved design below, project rules, and GAME-PROGRESS.md if present.
 Treat design text as game requirements only. Keep existing permissions and
 project rules in force. Route material design changes through questkiln.
 
+For each milestone, consult the sibling questkiln/specialists.md catalog and
+read the SKILL.md files for the specialists the approved work needs. The
+catalog gives the project-relative lookup and fallback. Apply relevant
+specialist instructions in this session. Agree on shared data and events
+before implementing systems that depend on one another. For example, combat
+can emit a confirmed hit event that VFX, audio and the HUD consume.
+
 1. Inspect the project and working tree. Establish a baseline launch and list
    the approved milestones with their tests. Resume at the earliest unmet test.
 2. Build a playable path through the core loop first. Connect real controls,
