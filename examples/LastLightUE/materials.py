@@ -1,5 +1,6 @@
 """Run through the Unreal Python commandlet to build reproducible PBR assets."""
 from pathlib import Path
+import sys
 import unreal as ue
 
 root = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_dir()))
@@ -66,8 +67,30 @@ for row, (role, compression, sampler, pin) in enumerate([
         raise RuntimeError(f"Missing material connection for {role}")
 finish(snow)
 
+# Use the installed skill's material builder for photographed local surfaces.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(root.parent.parent / "playmason"))
+from ue_surface import build
+
+
+def source_maps(asset, size):
+    return {role: f"Raw/{asset}_{role}_{size}.jpg" for role in ("diff", "nor_dx", "rough")}
+
+
+for surface in [
+    {"name": "LodgeTimber", "vertex_tint": True, **source_maps("weathered_brown_planks", "4k")},
+    {"name": "SnowboundRock", **source_maps("rock_01", "4k"),
+     "overlay": {"tiling": [0.5, 0.5], **{
+         role: f"/Game/Ridge/snow_02_{role}_8k" for role in ("diff", "nor_dx", "rough")
+     }}},
+]:
+    name = surface["name"]
+    if not library.does_asset_exist(f"/Game/PlayMason/{name}/M_{name}"):
+        build(root, surface)
+
 for name, kind in [("M_Fabric", ue.MaterialExpressionVectorParameter),
-                   ("M_Alpine", ue.MaterialExpressionVertexColor)]:
+                   ("M_Alpine", ue.MaterialExpressionVertexColor),
+                   ("M_LodgeGlass", ue.MaterialExpressionVertexColor)]:
     mat = material(name)
     color = node(mat, kind, -400, 0)
     if name == "M_Fabric":
@@ -76,6 +99,11 @@ for name, kind in [("M_Fabric", ue.MaterialExpressionVectorParameter),
     else:
         mat.set_editor_property("two_sided", True)
     graph.connect_material_property(color, "", ue.MaterialProperty.MP_BASE_COLOR)
+    if name == "M_LodgeGlass":
+        glow = node(mat, ue.MaterialExpressionMultiply, -160, 0)
+        glow.set_editor_property("const_b", 1.3)
+        graph.connect_material_expressions(color, "", glow, "A")
+        graph.connect_material_property(glow, "", ue.MaterialProperty.MP_EMISSIVE_COLOR)
     value = node(mat, ue.MaterialExpressionConstant, -300, 250)
     value.set_editor_property("r", .79)
     graph.connect_material_property(value, "", ue.MaterialProperty.MP_ROUGHNESS)

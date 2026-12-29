@@ -20,7 +20,7 @@ The Godot version includes Blender generators, a shared specialist plan and a re
 
 ## Production tools
 
-The [Unreal workflow](playmason/unreal.md) helps Codex and Claude Code turn a realism request into reference shots, geometry and motion tests, and a performance target. It includes an Unreal Python material importer and a rendered route checker. Each game needs a driver for its own objectives. Last Light provides a C++ example.
+The [Unreal workflow](playmason/unreal.md) helps Codex and Claude Code build a playable scene from visual references. The Unreal Python tool builds materials from photographed surfaces, supports UV tiling and can blend surfaces like snow over rock. Last Light's Unreal source uses it on the lodge and cliffs, and its C++ route checks those assignments in a rendered build.
 
 The [pipeline commands](playmason/pipeline.md) validate specialist handoffs, estimate resident assets and preload distance, run Blender generators, import and export Godot projects, and launch or test Unreal projects. Instrumented Godot games can use the route runner to check gameplay events, screenshots, frame times and memory against the plan. Last Light includes a working input driver.
 

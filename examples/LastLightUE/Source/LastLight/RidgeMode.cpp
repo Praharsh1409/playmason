@@ -10,6 +10,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInterface.h"
 #include "Sound/SoundWave.h"
 #include "UnrealClient.h"
 #include "ProceduralMeshComponent.h"
@@ -305,6 +306,9 @@ void ARidgeMode::RunTest(float DT)
         {
             int32 Triangles = 0;
             int32 Largest = 0;
+            int32 TimberSections = 0;
+            int32 RockSections = 0;
+            int32 WindowSections = 0;
             for (TActorIterator<AActor> It(GetWorld()); It; ++It)
             {
                 TInlineComponentArray<UProceduralMeshComponent*> Parts(*It);
@@ -315,6 +319,10 @@ void ARidgeMode::RunTest(float DT)
                         int32 Count = Section->ProcIndexBuffer.Num()/3;
                         Triangles += Count;
                         Largest = FMath::Max(Largest, Count);
+                        const FString Material = GetNameSafe(Mesh->GetMaterial(0));
+                        TimberSections += Material == TEXT("M_LodgeTimber");
+                        RockSections += Material == TEXT("M_SnowboundRock");
+                        WindowSections += Material == TEXT("M_LodgeGlass");
                     }
                 }
             }
@@ -322,6 +330,8 @@ void ARidgeMode::RunTest(float DT)
             FString Summary = FString::Printf(TEXT("events=%s frames=%d median_ms=%.2f p95_ms=%.2f max_ms=%.2f speed_cm_s=%.2f foot_cm=%.2f"),
                 *FString::Join(Events,TEXT(",")),Times.Num(),Times[Times.Num()/2],Times[Times.Num()*95/100],Times.Last(),PeakSpeed,FootTravel);
             Summary += FString::Printf(TEXT(" triangles=%d largest=%d"),Triangles,Largest);
+            Summary += FString::Printf(TEXT(" timber_sections=%d rock_sections=%d window_sections=%d"),
+                TimberSections, RockSections, WindowSections);
             for (FString MapRole : {TEXT("diff"),TEXT("nor_dx"),TEXT("rough")})
             {
                 FString Name = TEXT("snow_02_")+MapRole+TEXT("_8k");

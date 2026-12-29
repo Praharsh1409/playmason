@@ -5,7 +5,7 @@ description: Create a game's visual direction and implement in-engine lighting, 
 
 # Graphics
 
-For Unreal, use `../playmason/unreal.md` to compare reference shots under matched exposure. Inspect the highest resident mip at the intended camera distance and test shadow stability in motion.
+For Unreal, use `../playmason/unreal.md` to build the reference scene in the game level. Assign the surfaces to matching geometry and check photographed material detail at the intended camera distance. Test lighting and shadow stability in motion and compare packaged screenshots with the references.
 
 Read the project instructions and approved brief if available. Use the project's existing engine and keep work within the requested feature. If there is no brief, confirm only decisions that materially affect the result.
 

@@ -8,7 +8,7 @@
         {"owner": "movement", "reads": ["alpine geometry"], "writes": ["character velocity"]},
         {"owner": "animation", "reads": ["character velocity"], "writes": ["hiker poses"]}
       ],
-      "check": "Traverse the snow pass with visible equipment, joint motion, shadows and snow relief."
+      "check": "Traverse the lit snow pass and inspect photographed rock and timber on the actual game geometry."
     },
     {
       "name": "Rescue",
@@ -25,7 +25,8 @@
     "events": ["early", "relay", "climber", "reload", "complete", "restart"],
     "captures": ["ridge", "escort", "complete"],
     "maps": {"diff": 8192, "nor_dx": 8192, "rough": 8192},
-    "minimum": {"frames": 120, "largest": 300000, "triangles": 1500000, "speed_cm_s": 430, "foot_cm": 100},
+    "minimum": {"frames": 120, "largest": 300000, "triangles": 1500000, "speed_cm_s": 430, "foot_cm": 100,
+                "timber_sections": 1, "rock_sections": 5, "window_sections": 1},
     "fps": 30
   }
 }

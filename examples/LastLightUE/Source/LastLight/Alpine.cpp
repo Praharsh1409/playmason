@@ -66,9 +66,16 @@ struct Surface
 
     void Face(FVector A, FVector B, FVector C, FVector D, Color Tint)
     {
-        const FVector Normal = ((B - A) ^ (C - A)).GetSafeNormal();
+        const FVector UAxis = (B - A).GetSafeNormal();
+        const FVector Normal = (UAxis ^ (C - A)).GetSafeNormal();
+        const FVector VAxis = (UAxis ^ Normal).GetSafeNormal();
         int I = Points.Num();
-        for (FVector P : {A,B,C,D}) Vertex(P, Normal, Tint);
+        for (FVector P : {A,B,C,D})
+        {
+            Vertex(P, Normal, Tint);
+            UV.Last() = FVector2D(P | UAxis, P | VAxis) / 180.;
+            Tangents.Last() = FProcMeshTangent(UAxis, true);
+        }
         Quad(I,I+1,I+2,I+3);
     }
 
@@ -186,6 +193,8 @@ static void Fir(Surface& Mesh, FRandomStream& Random, FVector Origin, double H, 
 static void Crag(Surface& Mesh, FVector Center, double Size, int Steps)
 {
     int First = Mesh.Points.Num();
+    // An even number of repeats also closes the half-frequency snow UV seam.
+    const double Tiles = 2 * FMath::Max(1, FMath::RoundToInt(PI*Size/150.));
     for (int I=0; I<=Steps; ++I)
     {
         double Pitch = FMath::Lerp(-1.24, PI*.5, double(I)/Steps);
@@ -200,42 +209,51 @@ static void Crag(Surface& Mesh, FVector Center, double Size, int Steps)
                 + (.016*Strata+.014*Grain)*(1.-FMath::Max(N.Z,0.));
             FVector V = Center + N * FVector(1,.8,.91) * Size * (1+Rough);
             float Cap = FMath::Clamp(float((N.Z + Rough + Grain*.16 - .52)*14),0.f,1.f);
-            Color Rock = Color(.12f,.116f,.108f)*FMath::Clamp(float(.39 + Rough + Strata*.64 + Grain*.7),.09f,1.5f);
             int A = First + I*(Steps*2+1) + J;
             FVector Facet = N + FVector(Noise(P.X,P.Y,22),Noise(P.Y,P.Z,13),Noise(P.X,P.Z,50))*(.56-.38*Cap);
-            Mesh.Vertex(V,Facet.GetSafeNormal(),FMath::Lerp(Rock,Snow,Cap));
+            Mesh.Vertex(V,Facet.GetSafeNormal(),Color(1,1,1,Cap));
+            Mesh.UV.Last() = FVector2D(Tiles*J/(Steps*2)+Center.X/353., -Pitch*Size/150.+Center.Y/247.);
+            const FVector Tangent = FVector::VectorPlaneProject(FVector(-FMath::Sin(Yaw), FMath::Cos(Yaw), 0),
+                                                               Facet.GetSafeNormal());
+            Mesh.Tangents.Last() = FProcMeshTangent(Tangent.GetSafeNormal(), true);
             if (I && J) Mesh.Quad(A-2*Steps-2,A-2*Steps-1,A,A-1);
         }
     }
 }
 
-static void Lodge(Surface& M)
+static void Lodge(Surface& M, Surface& Timber, Surface& Roof, Surface& Glass)
 {
     const FVector Base(-750,0,-72);
-    for (int I=0; I<33; ++I)
+    // Broad boards with consistent UV density and thinner dark gaps between runs.
+    const Color WoodTint(.9f,.88f,.84f);
+    M.Block(Base+FVector(0,0,163),FVector(317,365,164),Bark);
+    M.Block(Base+FVector(0,0,6),FVector(326,372,18),Steel);
+    for (int I=0; I<34; ++I)
     {
-        double W = I<18 ? 364 : (33-I)*23;
-        M.Block(Base+FVector(0,0,I*19),FVector(316+I%2*4,W,9.4),Bark*(.62f+.1f*(I%5)));
+        const double W = I<18 ? 364 : (34-I)*23;
+        const float Tint = .8f + .04f*(I%5);
+        Timber.Block(Base+FVector(0,0,I*19),FVector(320+I%2*1.6,W,9.38),WoodTint*Tint);
     }
     for (int S : {-1,1})
     {
         FRotator Tilt(0,0,39.5*S);
         M.Block(Base+FVector(0,207*S,461),FVector(398,277,14), Steel, Tilt);
-        M.Block(Base+FVector(0,207*S,485),FVector(402,280,13), Snow, Tilt);
+        Roof.Block(Base+FVector(0,207*S,485),FVector(402,280,13), Snow, Tilt);
         M.Block(Base+FVector(326,S*187,165),FVector(7,75,78), Steel);
         for (int C : {-1,1})
             for (int R : {-1,1})
-                M.Block(Base+FVector(334,S*187+34*C,165+34*R), FVector(3,31,31),Color(1,.51f,.094f));
+                Glass.Block(Base+FVector(334,S*187+34*C,165+34*R), FVector(3,31,31),Color(1,.37f,.064f));
         M.Block(Base+FVector(338,S*187,85),FVector(13,88,5),Snow);
-        M.Block(Base+FVector(338,S*187,246),FVector(13,88,5),Bark);
+        Timber.Block(Base+FVector(338,S*187,246),FVector(13,88,5),WoodTint);
         M.Block(Base+FVector(332,S*65,115),FVector(12,7,119),Steel);
         M.Block(Base+FVector(320,S*352,177),FVector(10,11,181),Steel);
     }
     M.Block(Base+FVector(339,0,240),FVector(38,83,7),Snow);
     for (int I=0; I<4; ++I)
-        M.Block(Base+FVector(357+I*31,0,67-I*14),FVector(16,92,9),Bark);
-    M.Block(Base+FVector(331,0,112),FVector(11,56,115), Rescue);
-    M.Block(Base+FVector(344,39,109),FVector(3,3,12),Steel);
+        Timber.Block(Base+FVector(357+I*31,0,67-I*14),FVector(16,92,9),WoodTint*.73f);
+    M.Block(Base+FVector(330,0,108),FVector(12,61,115),Steel);
+    Timber.Block(Base+FVector(344,0,112),FVector(5,54,107),WoodTint*.71f);
+    M.Block(Base+FVector(354,39,109),FVector(5,11,3),Steel);
     M.Block(Base+FVector(0,145,575),FVector(32,33,150), Steel);
 }
 
@@ -244,6 +262,11 @@ void Build(UWorld* World)
     auto* Owner = World->SpawnActor<AActor>();
     auto* Natural = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridge/M_Alpine.M_Alpine"));
     auto* Powder = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridge/M_Snow.M_Snow"));
+    auto* Rock = LoadObject<UMaterialInterface>(nullptr,
+        TEXT("/Game/PlayMason/SnowboundRock/M_SnowboundRock.M_SnowboundRock"));
+    auto* Timber = LoadObject<UMaterialInterface>(nullptr,
+        TEXT("/Game/PlayMason/LodgeTimber/M_LodgeTimber.M_LodgeTimber"));
+    auto* Glass = LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Ridge/M_LodgeGlass.M_LodgeGlass"));
     Terrain(Owner, Powder, Natural);
     FRandomStream Random(297);
     for (int Cell=0; Cell<10; ++Cell)
@@ -266,10 +289,13 @@ void Build(UWorld* World)
             if (X<0) continue;
             Crag(Rocks, At(X,D), Random.FRandRange(95,360), N==1 ? 165 : FMath::Abs(D)<860 ? 90 : 38);
         }
-        Rocks.Commit(Owner,Natural);
+        Rocks.Commit(Owner,Rock ? Rock : Natural);
     }
-    Surface Props;
-    Lodge(Props);
+    Surface Props, Cladding, Roof, Panes;
+    Lodge(Props, Cladding, Roof, Panes);
+    Cladding.Commit(Owner,Timber ? Timber : Natural);
+    Roof.Commit(Owner,Powder);
+    Panes.Commit(Owner,Glass ? Glass : Natural);
     for (int X=450; X<6600; X+=650)
     {
         FVector P = At(X, 352);
