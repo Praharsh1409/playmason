@@ -8,15 +8,15 @@ Find a stranded climber on Echo Ridge and escort them home. The **Unreal Engine 
 
 [Download the Unreal build for Windows x64](https://github.com/Praharsh1409/playmason/releases/download/last-light-ue58-v1/LastLight-UE58-Windows-x64.zip) · [Source and build instructions](examples/LastLightUE/) · [Rendered test results](examples/LastLightUE/evidence/verified.json)
 
-![Returning to the lodge in the Unreal build](examples/LastLightUE/evidence/escort.png)
+![Two hikers approach a timber lodge on Echo Ridge](examples/LastLightUE/concept-art/return-to-shelter.png)
+
+*AI-generated concept art for Last Light’s visual direction.*
 
 ### Original Godot edition
 
 The Godot version includes Blender generators, a shared specialist plan and a repeatable Windows playtest.
 
 [Download for Windows x64](https://github.com/Praharsh1409/playmason/releases/download/last-light-v1/LastLight-Windows-x64.zip) · [Build and test the game](examples/README.md) · [Read the design brief](examples/last-light-brief.md)
-
-![Two hikers returning to the shelter in Last Light](examples/evidence/shelter.png)
 
 ## Production tools
 

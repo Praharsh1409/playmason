@@ -42,6 +42,6 @@ The recorded run used Godot's OpenGL compatibility renderer at 1280 × 720, a 90
 | Worst cell generation time | 25.61 ms | ≤ 100 ms |
 | Engine-reported video memory at end | 31.75 MiB | ≤ 128 MiB |
 
-The [trail](evidence/trail.png), [climber](evidence/climber.png), [escort](evidence/shelter.png) and [completion](evidence/complete.png) captures show the objectives and return route. Frame times include screenshot work. The memory counter measures renderer allocations at the end of a run. The separate plan estimate covers resident mesh and texture data. These figures characterize one short route on one computer. The automated run covers keyboard events and gameplay state. Audio mix and control feel still need human review.
+The route test captures the trail, climber, escort and completion when run locally. Frame times include screenshot work. The memory counter measures renderer allocations at the end of a run. The separate plan estimate covers resident mesh and texture data. These figures characterize one short route on one computer. The automated run covers keyboard events and gameplay state. Audio mix and control feel still need human review.
 
 For a different game, implement the [route contract](../playmason/pipeline.md) with its own inputs and acceptance checks. The Unreal adapter was checked separately using System.Core.Containers.Smoke in an empty Unreal 5.8 project.

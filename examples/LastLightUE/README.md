@@ -4,7 +4,9 @@ A short third-person rescue on Echo Ridge. You follow a marked trail to a radio 
 
 [Download the Win64 Development build](https://github.com/Praharsh1409/playmason/releases/download/last-light-ue58-v1/LastLight-UE58-Windows-x64.zip). Extract the entire ZIP and start the top-level LastLight.exe. The game uses DirectX 12.
 
-![The trail leading up to the relay](evidence/ridge.png)
+![A rescue ranger climbs a marked trail toward the Echo Ridge radio relay](concept-art/echo-ridge-relay.png)
+
+*AI-generated concept art for Last Light’s visual direction.*
 
 ## Play
 
@@ -40,13 +42,9 @@ python playmason/pipeline.py plan examples/LastLightUE/playmason.plan.json
 python playmason/unreal_quality.py examples/LastLightUE/playmason.plan.json "$build/Windows/LastLight.exe" "$build/Reports" --offscreen
 ~~~
 
-For the release ZIP substitute the extracted top-level LastLight.exe. To check the committed evidence without launching Unreal, run
+For the release ZIP substitute the extracted top-level LastLight.exe. The runner prints the output folder containing the captures and verification report. To recheck that run later, pass the output folder in place of the executable and use `--verify-only` without a reports path.
 
-~~~powershell
-python playmason/unreal_quality.py examples/LastLightUE/playmason.plan.json examples/LastLightUE/evidence --verify-only
-~~~
-
-The [recorded run](evidence/verified.json) used the extracted Win64 Development build on an NVIDIA GeForce RTX 5050 Laptop GPU at 1280 × 720. The scripted driver steered through character movement, used the gameplay interaction and save functions, and wrote to a separate slot. It checked out-of-range rejection, relay activation, climber pickup, checkpoint reload after moving away, [escort](evidence/escort.png), [completion](evidence/complete.png) and restart. Physical keyboard input and other GPUs were untested.
+The [recorded run](evidence/verified.json) used the extracted Win64 Development build on an NVIDIA GeForce RTX 5050 Laptop GPU at 1280 × 720. The scripted driver steered through character movement, used the gameplay interaction and save functions, and wrote to a separate slot. It checked out-of-range rejection, relay activation, climber pickup, checkpoint reload after moving away, escort, completion and restart. Physical keyboard input and other GPUs were untested.
 
 | Measurement | Result |
 | --- | --- |
@@ -62,6 +60,6 @@ The packaged log also warned about Enhanced Input user settings during startup a
 
 ## Credits
 
-Snow 02 by Poly Haven, CC0. The wind, signal and footstep sounds come from the [original sample](../last-light/). The Unreal mannequin skeleton and locomotion use the installed Epic template resources. The public repository includes project source and generated screenshots. The Windows download uses cooked assets.
+Snow 02 by Poly Haven, CC0. The wind, signal and footstep sounds come from the [original sample](../last-light/). The Unreal mannequin skeleton and locomotion use the installed Epic template resources. The Windows download uses cooked assets.
 
 Last Light uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.

@@ -1,11 +1,12 @@
 """Exercise the project installer and activation in temporary game folders."""
 from pathlib import Path
 import json
-import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 
 ROOT = Path(__file__).resolve().parent
 SPECIALISTS = set(path.parent.name for path in (ROOT / "specialists").glob("*/SKILL.md"))
@@ -85,7 +86,22 @@ class Workflow(unittest.TestCase):
         plan = self.project / "playmason.plan.json"
         plan.write_bytes((source / plan.name).read_bytes())
         evidence = self.project / "captures"
-        shutil.copytree(source / "evidence", evidence)
+        evidence.mkdir()
+        route = evidence / "route.txt"
+        route.write_bytes((source / "evidence" / route.name).read_bytes())
+        spec = json.loads(plan.read_text(encoding="utf8"))["unreal"]
+        width, height = spec["resolution"]
+
+        def png_chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+        # Use blank test images so the verifier does not depend on published screenshots.
+        header = struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0)
+        capture = (b"\x89PNG\r\n\x1a\n" + png_chunk(b"IHDR", header)
+                   + png_chunk(b"IDAT", zlib.compress(bytes((width + 1) * height)))
+                   + png_chunk(b"IEND", b""))
+        for name in spec["captures"]:
+            (evidence / (name + ".png")).write_bytes(capture)
         for client in self.clients:
             skill = client / "playmason"
             self.assertTrue((skill / "ue_surface.py").is_file())
@@ -93,7 +109,6 @@ class Workflow(unittest.TestCase):
             self.invoke(skill / "pipeline.py", "plan", plan)
             verify = (skill / "unreal_quality.py", plan, evidence, "--verify-only")
             self.invoke(*verify)
-        route = evidence / "route.txt"
         original = route.read_text()
         for key, bad in [("events", "finish"), ("diff", "4096x4096"), ("frames", "2"),
                          ("p95_ms", "63"), ("foot_cm", "nan"), ("largest", "100")]:
