@@ -3,6 +3,8 @@ import argparse
 import hashlib
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
 
 HEADER = """---
@@ -23,6 +25,15 @@ catalog gives the project-relative lookup and fallback. Apply relevant
 specialist instructions in this session. Agree on shared data and events
 before implementing systems that depend on one another. For example, combat
 can emit a confirmed hit event that VFX, audio and the HUD consume.
+
+Read the sibling playmason/pipeline.md. Use playmason.plan.json at the project
+root as the shared contract. For an older brief, derive missing handoffs and
+budgets from its milestones, flag assumptions and validate them with the plan
+command. Update the contract as approved requirements change. Run the applicable
+engine commands, inspect captures and record the evidence path for each test.
+For a large world, test the first two adjacent cells at full speed and compare
+measured load times, frame times and memory with the approved budget before
+expanding. Keep a failing measurement visible while fixing and retesting it.
 
 1. Inspect the project and working tree. Establish a baseline launch and list
    the approved milestones with their tests. Resume at the earliest unmet test.
@@ -51,6 +62,12 @@ def activate(args):
         match = re.search(rf"^## {section}[ \t]*$([\s\S]*?)(?=^## |\Z)", brief, re.M)
         if not match or not match[1].strip():
             raise SystemExit(f"Missing or empty section: {section}")
+    plan = Path.cwd() / "playmason.plan.json"
+    if plan.exists():
+        validation = subprocess.run([sys.executable, Path(__file__).with_name("pipeline.py"),
+                                     "plan", plan])
+        if validation.returncode:
+            raise SystemExit("Resolve the shared plan errors before activation.")
     notes = Path(__file__).with_name("production.md").read_text(encoding="utf-8")
     body = (WORKFLOW + brief + "\n\n" + notes).encode("utf-8")
     marker = f"<!-- playmason {hashlib.sha256(body).hexdigest()} -->\n"

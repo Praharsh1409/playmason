@@ -25,6 +25,8 @@ Resolve the following as relevant, in order of impact.
 
 Read [the specialist catalog](specialists.md) when turning the design into milestones. Name the specialists each milestone needs and specify their handoffs. A stealth mission might use level design, NPC AI, audio and playtesting. Remove features outside the agreed scope.
 
+For a multi-system build, use [the production commands](pipeline.md) to draft a shared plan. Review its ownership, acceptance tests and budgets with the brief. Save it as playmason.plan.json beside the approved brief and validate it before implementation. Keep the approved Markdown usable by itself for older projects.
+
 ## Review and install
 
 Write the complete proposed prompt in chat using these exact level-two Markdown headings. Fill each section with project-specific decisions in plain language.

@@ -1,5 +1,7 @@
 # PlayMason specialist catalog
 
+For shared builds use [the production commands](pipeline.md) and the approved plan. Read earlier outputs before starting your task. Preserve the agreed names and ownership of events, assets and state. Record changed files, measured results and remaining dependencies in GAME-PROGRESS.md.
+
 Use a specialist directly for a focused request or pair it with an approved milestone. In Codex use a dollar-sign prefix and in Claude Code use a slash. For example, `$playmason-combat` or `/playmason-combat`.
 
 When planning, name the specialists that own each milestone and agree on shared interfaces and acceptance checks. When building, open the relevant sibling `playmason-<topic>/SKILL.md` in the same project skill directory. Apply its instructions in the current session. If the suite is only installed for the other client, check its project skill directory. If a specialist is missing, use the approved brief and the installed tools to continue.

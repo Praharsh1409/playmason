@@ -1,0 +1,4 @@
+.godot/
+.agents/
+.claude/
+*.tmp

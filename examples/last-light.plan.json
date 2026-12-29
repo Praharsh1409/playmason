@@ -1,0 +1,183 @@
+{
+  "milestones": [
+    {
+      "name": "Cross the pass",
+      "work": [
+        {
+          "owner": "assets",
+          "reads": [],
+          "writes": [
+            "fir.glb",
+            "hut.glb",
+            "hikers"
+          ]
+        },
+        {
+          "owner": "world",
+          "reads": [
+            "fir.glb",
+            "hut.glb"
+          ],
+          "writes": [
+            "trail position",
+            "region loaded"
+          ]
+        },
+        {
+          "owner": "movement",
+          "reads": [
+            "trail position"
+          ],
+          "writes": [
+            "stride",
+            "distance"
+          ]
+        },
+        {
+          "owner": "graphics",
+          "reads": [
+            "trail position",
+            "region loaded"
+          ],
+          "writes": [
+            "lit scene"
+          ]
+        },
+        {
+          "owner": "vfx",
+          "reads": [
+            "distance"
+          ],
+          "writes": [
+            "snow"
+          ]
+        }
+      ],
+      "check": "Activate the relay on the right and traverse two terrain cells at full speed."
+    },
+    {
+      "name": "Escort and recover",
+      "work": [
+        {
+          "owner": "gameplay",
+          "reads": [
+            "distance"
+          ],
+          "writes": [
+            "rescue stage"
+          ]
+        },
+        {
+          "owner": "save",
+          "reads": [
+            "rescue stage"
+          ],
+          "writes": [
+            "checkpoint restored"
+          ]
+        },
+        {
+          "owner": "animation",
+          "reads": [
+            "stride",
+            "rescue stage",
+            "hikers"
+          ],
+          "writes": [
+            "hiker poses"
+          ]
+        },
+        {
+          "owner": "audio",
+          "reads": [
+            "stride",
+            "rescue stage"
+          ],
+          "writes": [
+            "boot crunch and signal"
+          ]
+        },
+        {
+          "owner": "ui",
+          "reads": [
+            "rescue stage",
+            "checkpoint restored"
+          ],
+          "writes": [
+            "objective HUD"
+          ]
+        }
+      ],
+      "check": "Help the climber on the left, walk back, reload and confirm the escort resumes."
+    },
+    {
+      "name": "Deliver",
+      "work": [
+        {
+          "owner": "release",
+          "reads": [
+            "lit scene",
+            "hiker poses",
+            "objective HUD",
+            "snow",
+            "boot crunch and signal"
+          ],
+          "writes": [
+            "Windows package"
+          ]
+        },
+        {
+          "owner": "playtest",
+          "reads": [
+            "Windows package"
+          ],
+          "writes": [
+            "route report"
+          ]
+        },
+        {
+          "owner": "performance",
+          "reads": [
+            "route report"
+          ],
+          "writes": [
+            "budget comparison"
+          ]
+        }
+      ],
+      "check": "Run the exported executable, complete the rescue and restart. Review all captures."
+    }
+  ],
+  "world": {
+    "route_m": 138.5,
+    "speed_mps": 7,
+    "load_ms": 100,
+    "margin_m": 4,
+    "preload_m": 24,
+    "resident_cells": 2,
+    "mesh_mib_per_cell": 4,
+    "textures": [],
+    "memory_mib": 128
+  },
+  "checks": {
+    "resolution": [1280, 720],
+    "events": [
+      "early interaction rejected",
+      "relay activated",
+      "climber found",
+      "escort checkpoint restored",
+      "rescue complete",
+      "restart"
+    ],
+    "captures": [
+      "trail",
+      "climber",
+      "shelter",
+      "complete"
+    ],
+    "min_crossings": 2,
+    "fps": 60,
+    "video_mib": 128,
+    "max_seam_ms": 50
+  }
+}

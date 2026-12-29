@@ -1,12 +1,18 @@
 # PlayMason
 
-PlayMason (pronounced “play MAY-sun”) was previously called QuestKiln.
-
 Describe a game in everyday language or use a specialist to build one part of an existing game. PlayMason interviews you, turns your answers into a production plan and installs a build skill for your project once you approve the design.
 
-> I want a realistic mountain rescue game. I want to feel lost in the snow, but I don't want combat.
+## Play Last Light
 
-The agent might ask whether the player should navigate by landmarks or GPS, how long a rescue should take and whether the mountain opens up gradually. A ten-minute crossing at 3 m/s suggests a 1.8 km route before stops. You decide whether that feels right before the agent lays out the terrain.
+Find a stranded climber on Echo Ridge and escort them home. This short, stylized 3D mission includes an editable Godot project, Blender generators, a shared specialist plan and a repeatable Windows playtest.
+
+[Download for Windows x64](https://github.com/Praharsh1409/playmason/releases/download/last-light-v1/LastLight-Windows-x64.zip) · [Build and test the game](examples/README.md) · [Read the design brief](examples/last-light-brief.md)
+
+![Two hikers returning to the shelter in Last Light](examples/evidence/shelter.png)
+
+## Production tools
+
+The [pipeline commands](playmason/pipeline.md) validate specialist handoffs, estimate resident assets and preload distance, run Blender generators, import and export Godot projects, and launch or test Unreal projects. Instrumented Godot games can use the route runner to check gameplay events, screenshots, frame times and memory against the plan. Last Light includes a working input driver.
 
 ## Install
 

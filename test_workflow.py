@@ -1,5 +1,6 @@
 """Exercise the project installer and activation in temporary game folders."""
 from pathlib import Path
+import json
 import subprocess
 import sys
 import tempfile
@@ -96,6 +97,35 @@ class Workflow(unittest.TestCase):
         self.invoke(*install, success=False)
         self.assertTrue(edited.read_bytes().endswith(b"Project-specific effect notes.\n"))
         self.assertFalse(self.clients[1].exists())
+
+    def test_installed_plan_and_budgets(self):
+        self.invoke(ROOT / "install.py", ".", "--client", "claude")
+        tool = self.clients[1] / "playmason/pipeline.py"
+        reference = ROOT / "examples/last-light.plan.json"
+        self.invoke(tool, "plan", reference)
+        invalid = self.project / "playmason.plan.json"
+        for change in ("missing producer", "duplicate output", "late preload", "excess textures"):
+            with self.subTest(change=change):
+                plan = json.loads(reference.read_text(encoding="utf8"))
+                tasks = plan["milestones"][0]["work"]
+                if change == "missing producer":
+                    tasks[0]["reads"].append("missing")
+                elif change == "duplicate output":
+                    tasks[1]["writes"].append("hikers")
+                elif change == "late preload":
+                    plan["world"]["preload_m"] = 1
+                else:
+                    plan["world"]["textures"] = [
+                        {"count": 1, "width": 8192, "height": 8192, "bits_per_pixel": 32}
+                    ]
+                invalid.write_text(json.dumps(plan), encoding="utf8")
+                self.invoke(tool, "plan", invalid, success=False)
+        activation = (tool.with_name("activate.py"), self.brief, "--approved")
+        self.invoke(*activation, success=False)
+        self.assertFalse(self.outputs[1].exists())
+        invalid.write_bytes(reference.read_bytes())
+        self.invoke(*activation)
+        self.assertTrue(self.outputs[1].exists())
 
 
 if __name__ == "__main__":

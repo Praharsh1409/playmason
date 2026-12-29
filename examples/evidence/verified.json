@@ -1,0 +1,35 @@
+{
+  "captures": [
+    "trail",
+    "climber",
+    "shelter",
+    "complete"
+  ],
+  "crossings": 2,
+  "elapsed_seconds": 21.259724,
+  "events": [
+    "early interaction rejected",
+    "relay activated",
+    "climber found",
+    "escort checkpoint restored",
+    "rescue complete",
+    "restart"
+  ],
+  "frame_count": 1861,
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "max_frame_ms": 61.624,
+  "median_ms": 11.139,
+  "p95_ms": 11.606,
+  "peak_forward_mps": 6.99999672164111,
+  "renderer": "Windows",
+  "resolution": [
+    1280,
+    720
+  ],
+  "seam_peak_ms": 13.384,
+  "video_bytes": 33288509,
+  "worst_cell_ms": 25.61,
+  "host": "Windows",
+  "architecture": "AMD64",
+  "failures": []
+}
