@@ -5,6 +5,8 @@ description: Create or integrate game-ready 2D and 3D assets, high-poly Blender 
 
 # Assets
 
+For Unreal, use `../playmason/unreal.md` and its ue_surface.py importer for local base color, DirectX normal and roughness sets. Document source geometry, cooked detail and streamed texture dimensions separately.
+
 Read the project instructions and approved brief if available. Use the project's existing engine and keep work within the requested feature. If there is no brief, confirm only decisions that materially affect the result.
 
 - Inspect available project assets and licensing first. Match scale, forward and up axes, UV layout, texel density, naming and material slots to the engine import conventions.

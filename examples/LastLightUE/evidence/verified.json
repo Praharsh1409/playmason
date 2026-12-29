@@ -1,0 +1,49 @@
+{
+  "measurements": {
+    "events": "early,relay,climber,reload,complete,restart",
+    "frames": "8905",
+    "median_ms": "6.33",
+    "p95_ms": "8.33",
+    "max_ms": "161.82",
+    "speed_cm_s": "450.00",
+    "foot_cm": "2227.84",
+    "triangles": "3984542",
+    "largest": "500000",
+    "diff": "8192x8192",
+    "nor_dx": "8192x8192",
+    "rough": "8192x8192"
+  },
+  "checks": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "events": [
+      "early",
+      "relay",
+      "climber",
+      "reload",
+      "complete",
+      "restart"
+    ],
+    "captures": [
+      "ridge",
+      "escort",
+      "complete"
+    ],
+    "maps": {
+      "diff": 8192,
+      "nor_dx": 8192,
+      "rough": 8192
+    },
+    "minimum": {
+      "frames": 120,
+      "largest": 300000,
+      "triangles": 1500000,
+      "speed_cm_s": 430,
+      "foot_cm": 100
+    },
+    "fps": 30
+  },
+  "failures": []
+}

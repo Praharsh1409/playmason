@@ -5,6 +5,8 @@ description: Run game smoke tests, verify player journeys, reproduce regressions
 
 # Playtest
 
+For Unreal, follow `../playmason/unreal.md` to instrument the route and run unreal_quality.py on an extracted build. Compare the resulting images with the brief and check the worst frame alongside the percentile.
+
 For a packaged Godot game, use the route contract in the installed sibling `../playmason/pipeline.md`. Implement the input driver for the project's own player journey and run the route command against the exported artifact. Review its captures and log before reporting success.
 
 Read the project instructions and approved brief if available. Use the project's existing engine and keep work within the requested feature. If there is no brief, confirm only decisions that materially affect the result.

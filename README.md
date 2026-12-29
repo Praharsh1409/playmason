@@ -4,13 +4,23 @@ Describe a game in everyday language or use a specialist to build one part of an
 
 ## Play Last Light
 
-Find a stranded climber on Echo Ridge and escort them home. This short, stylized 3D mission includes an editable Godot project, Blender generators, a shared specialist plan and a repeatable Windows playtest.
+Find a stranded climber on Echo Ridge and escort them home. The **Unreal Engine 5.8** version uses a procedural alpine valley, 8K snow maps and skeletal walking and running animations. This short mission still has stylized hikers and scenery.
+
+[Download the Unreal build for Windows x64](https://github.com/Praharsh1409/playmason/releases/download/last-light-ue58-v1/LastLight-UE58-Windows-x64.zip) · [Source and build instructions](examples/LastLightUE/) · [Rendered test results](examples/LastLightUE/evidence/verified.json)
+
+![Returning to the lodge in the Unreal build](examples/LastLightUE/evidence/escort.png)
+
+### Original Godot edition
+
+The Godot version includes Blender generators, a shared specialist plan and a repeatable Windows playtest.
 
 [Download for Windows x64](https://github.com/Praharsh1409/playmason/releases/download/last-light-v1/LastLight-Windows-x64.zip) · [Build and test the game](examples/README.md) · [Read the design brief](examples/last-light-brief.md)
 
 ![Two hikers returning to the shelter in Last Light](examples/evidence/shelter.png)
 
 ## Production tools
+
+The [Unreal workflow](playmason/unreal.md) helps Codex and Claude Code turn a realism request into reference shots, geometry and motion tests, and a performance target. It includes an Unreal Python material importer and a rendered route checker. Each game needs a driver for its own objectives. Last Light provides a C++ example.
 
 The [pipeline commands](playmason/pipeline.md) validate specialist handoffs, estimate resident assets and preload distance, run Blender generators, import and export Godot projects, and launch or test Unreal projects. Instrumented Godot games can use the route runner to check gameplay events, screenshots, frame times and memory against the plan. Last Light includes a working input driver.
 

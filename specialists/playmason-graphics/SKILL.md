@@ -5,6 +5,8 @@ description: Create a game's visual direction and implement in-engine lighting, 
 
 # Graphics
 
+For Unreal, use `../playmason/unreal.md` to compare reference shots under matched exposure. Inspect the highest resident mip at the intended camera distance and test shadow stability in motion.
+
 Read the project instructions and approved brief if available. Use the project's existing engine and keep work within the requested feature. If there is no brief, confirm only decisions that materially affect the result.
 
 - Agree on a reference shot and visual rules for scale, color, composition, exposure and material response. Make visual concepts when useful and distinguish them from engine screenshots.

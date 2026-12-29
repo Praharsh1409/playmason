@@ -35,6 +35,12 @@ For a large world, test the first two adjacent cells at full speed and compare
 measured load times, frame times and memory with the approved budget before
 expanding. Keep a failing measurement visible while fixing and retesting it.
 
+On Unreal projects follow the sibling playmason/unreal.md. Build the approved
+reference scene, import licensed surfaces with ue_surface.py where applicable,
+test locomotion and implement the game's route driver. Run unreal_quality.py
+on the packaged build. Review contact, lighting and material detail separately
+from the numeric checks and list remaining differences from the references.
+
 1. Inspect the project and working tree. Establish a baseline launch and list
    the approved milestones with their tests. Resume at the earliest unmet test.
 2. Build a playable path through the core loop first. Connect real controls,

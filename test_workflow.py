@@ -1,6 +1,7 @@
 """Exercise the project installer and activation in temporary game folders."""
 from pathlib import Path
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -65,6 +66,7 @@ class Workflow(unittest.TestCase):
             workflow = path.read_text(encoding="utf-8")
             self.assertIn(BRIEF, workflow)
             self.assertIn("playmason/specialists.md", workflow)
+            self.assertIn("playmason/unreal.md", workflow)
         self.brief.write_text(BRIEF.replace("ridge", "valley"), encoding="utf-8")
         self.invoke(*activate, "--approved", success=False)
         self.invoke(*activate, "--approved", "--revise")
@@ -76,6 +78,38 @@ class Workflow(unittest.TestCase):
         self.invoke(*activate, "--approved", "--revise", success=False)
         self.assertIn(b"valley", first.read_bytes())
         self.assertTrue(second.read_bytes().endswith(b"manual edits"))
+
+    def test_unreal_route(self):
+        self.invoke(ROOT / "install.py", ".")
+        source = ROOT / "examples/LastLightUE"
+        plan = self.project / "playmason.plan.json"
+        plan.write_bytes((source / plan.name).read_bytes())
+        evidence = self.project / "captures"
+        shutil.copytree(source / "evidence", evidence)
+        for client in self.clients:
+            skill = client / "playmason"
+            self.assertTrue((skill / "ue_surface.py").is_file())
+            self.assertTrue((skill / "unreal.md").is_file())
+            self.invoke(skill / "pipeline.py", "plan", plan)
+            verify = (skill / "unreal_quality.py", plan, evidence, "--verify-only")
+            self.invoke(*verify)
+        route = evidence / "route.txt"
+        original = route.read_text()
+        for key, bad in [("events", "finish"), ("diff", "4096x4096"), ("frames", "2"),
+                         ("p95_ms", "63"), ("foot_cm", "nan"), ("largest", "100")]:
+            with self.subTest(key=key):
+                fields = dict(item.split("=") for item in original.split())
+                fields[key] = bad
+                route.write_text(" ".join(f"{k}={v}" for k, v in fields.items()))
+                self.invoke(*verify, success=False)
+        route.write_text(original)
+        shot = evidence / "escort.png"
+        shot.write_bytes(shot.read_bytes()[:24])
+        self.invoke(*verify, success=False)
+        invalid = json.loads(plan.read_text())
+        invalid["unreal"]["captures"] = ["../outside"]
+        plan.write_text(json.dumps(invalid))
+        self.invoke(skill / "pipeline.py", "plan", plan, success=False)
 
     def test_single(self):
         for name, client in zip(("codex", "claude"), self.clients):

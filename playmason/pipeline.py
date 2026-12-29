@@ -8,6 +8,7 @@ import platform
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 
 
@@ -64,6 +65,11 @@ def check_plan(plan):
         print(milestone["name"], "-", milestone["check"])
     if "world" in plan:
         print(json.dumps(budget(plan["world"]), indent=2))
+    if "unreal" in plan:
+        # Keep the installed skill directory free of Python cache files.
+        sys.dont_write_bytecode = True
+        from unreal_quality import check_spec
+        check_spec(plan["unreal"])
     if "checks" in plan:
         checks = plan["checks"]
         require(names(checks["events"]), "Specify route events in order")

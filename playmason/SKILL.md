@@ -23,6 +23,8 @@ Resolve the following as relevant, in order of impact.
 4. Agree on required features, explicit exclusions, quality references, hardware, target frame rate and resolution, accessibility, audio, budget, engine and deliverable. Translate "AAA" into visible tests such as stable shadows during a pan or planted feet on stairs. Read production.md for large worlds, realism, animation or 8K output. Default to free local tools and assets with appropriate rights.
 5. When constraints conflict, explain the concrete tradeoff and ask which takes priority. Preserve the full requested goal alongside an initial playable milestone. Revisit dependent answers after changes.
 
+For an Unreal realism brief, use [the Unreal workflow](unreal.md) to agree on a close-up, a traversal shot and a lighting reference. Record the hero mesh, texture residency and motion tests in the plan alongside the target hardware.
+
 Read [the specialist catalog](specialists.md) when turning the design into milestones. Name the specialists each milestone needs and specify their handoffs. A stealth mission might use level design, NPC AI, audio and playtesting. Remove features outside the agreed scope.
 
 For a multi-system build, use [the production commands](pipeline.md) to draft a shared plan. Review its ownership, acceptance tests and budgets with the brief. Save it as playmason.plan.json beside the approved brief and validate it before implementation. Keep the approved Markdown usable by itself for older projects.

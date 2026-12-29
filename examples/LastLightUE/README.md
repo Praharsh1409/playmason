@@ -1,0 +1,67 @@
+# Last Light on Unreal Engine 5.8
+
+A short third-person rescue on Echo Ridge. You follow a marked trail to a radio relay, find a stranded climber and lead them back to the lodge. The shelter and climber are 64 meters apart along the uphill axis. This is a single mission with stylized equipment, trees and buildings. The [Godot edition](../README.md) is still available.
+
+[Download the Win64 Development build](https://github.com/Praharsh1409/playmason/releases/download/last-light-ue58-v1/LastLight-UE58-Windows-x64.zip). Extract the entire ZIP and start the top-level LastLight.exe. The game uses DirectX 12.
+
+![The trail leading up to the relay](evidence/ridge.png)
+
+## Play
+
+Use WASD to walk. Hold Left Shift to run. Move right toward the orange relay and press E within 1.65 m. Move left to the climber and press E again. The camera turns downhill. Walk forward toward the shelter and press E when your partner is nearby. Press E after completion for another rescue.
+
+R restores a saved checkpoint, including after relaunch. Completing the rescue clears the checkpoint. Esc quits.
+
+## Rebuild from source
+
+Use Windows x64, Unreal Engine 5.8 with Templates and Feature Packs, a compatible Visual Studio C++ game development toolchain, the Windows SDK and Python 3.9 or newer. The tested engine was 5.8.4. Use the full repository so the sibling sound files are present. From its root in PowerShell run
+
+~~~powershell
+$ue = 'C:/Program Files/Epic Games/UE_5.8'
+$project = (Resolve-Path examples/LastLightUE/LastLight.uproject).Path
+$build = Join-Path (Get-Location) 'LastLightBuild'
+python examples/LastLightUE/prepare.py $ue
+~~~
+
+The preparation script copies mannequin resources from the installed engine, downloads three [Poly Haven Snow 02](https://polyhaven.com/a/snow_02) JPEGs, checks the source files, builds the editor target and runs materials.py. Pass `--cache` with a directory containing the three named files to work offline. The material generator owns the graphs in /Game/Ridge and rebuilds them on reruns. Duplicate any edited graphs elsewhere first. Raw, Content and engine output folders are local. Back up custom content before cleaning them.
+
+Launch the editor and press Play, or package the game with
+
+~~~powershell
+& "$ue/Engine/Build/BatchFiles/RunUAT.bat" BuildCookRun "-project=$project" -noP4 -unattended -platform=Win64 -clientconfig=Development -build -cook -map=/Engine/Maps/Entry -stage -pak -compressed -archive "-archivedirectory=$build" -skipbuildeditor -nocompileeditor -nodebuginfo -utf8output
+~~~
+
+[Alpine.cpp](Source/LastLight/Alpine.cpp) creates the terrain, trees, crags, props, lighting and collision at runtime. The entry map looks empty in edit mode. [Hikers.cpp](Source/LastLight/Hikers.cpp) fits quilted shells and packs to animated bones, drives the locomotion Blend Space with measured speed and adjusts boot pitch and height against the slope. [RidgeMode.cpp](Source/LastLight/RidgeMode.cpp) runs the rescue, HUD, save slots and test driver.
+
+## Test the build
+
+~~~powershell
+python playmason/pipeline.py plan examples/LastLightUE/playmason.plan.json
+python playmason/unreal_quality.py examples/LastLightUE/playmason.plan.json "$build/Windows/LastLight.exe" "$build/Reports" --offscreen
+~~~
+
+For the release ZIP substitute the extracted top-level LastLight.exe. To check the committed evidence without launching Unreal, run
+
+~~~powershell
+python playmason/unreal_quality.py examples/LastLightUE/playmason.plan.json examples/LastLightUE/evidence --verify-only
+~~~
+
+The [recorded run](evidence/verified.json) used the extracted Win64 Development build on an NVIDIA GeForce RTX 5050 Laptop GPU at 1280 × 720. The scripted driver steered through character movement, used the gameplay interaction and save functions, and wrote to a separate slot. It checked out-of-range rejection, relay activation, climber pickup, checkpoint reload after moving away, [escort](evidence/escort.png), [completion](evidence/complete.png) and restart. Physical keyboard input and other GPUs were untested.
+
+| Measurement | Result |
+| --- | --- |
+| Frames after four seconds of warm-up | 8,905 |
+| Median / 95th percentile / slowest frame | 6.33 / 8.33 / 161.82 ms |
+| Procedural triangles in loaded sections / largest section | 3,984,542 / 500,000 |
+| Resident base color, DirectX normal and roughness at end of route | 8192 × 8192 each |
+| Peak player speed | 4.5 m/s |
+
+The slowest frame is a visible hitch risk. Counts include geometry outside the camera view. The game requests full snow mip residency for ten minutes. The frame captures are 720p. The motion check measures cumulative left-foot vertical travel during movement, which detects a frozen pose but cannot establish believable contact or absence of sliding. Boot alignment is a local terrain adjustment. The game does not implement full-body IK.
+
+The packaged log also warned about Enhanced Input user settings during startup and lifetime management of the looping wind sound. The mission reads keys directly from the player controller. The automated route does not check user key bindings or audio continuity.
+
+## Credits
+
+Snow 02 by Poly Haven, CC0. The wind, signal and footstep sounds come from the [original sample](../last-light/). The Unreal mannequin skeleton and locomotion use the installed Epic template resources. The public repository includes project source and generated screenshots. The Windows download uses cooked assets.
+
+Last Light uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved.

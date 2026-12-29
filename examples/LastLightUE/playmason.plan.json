@@ -1,0 +1,31 @@
+{
+  "milestones": [
+    {
+      "name": "Snow pass",
+      "work": [
+        {"owner": "assets", "reads": [], "writes": ["snow PBR", "alpine geometry"]},
+        {"owner": "graphics", "reads": ["snow PBR", "alpine geometry"], "writes": ["lit valley"]},
+        {"owner": "movement", "reads": ["alpine geometry"], "writes": ["character velocity"]},
+        {"owner": "animation", "reads": ["character velocity"], "writes": ["hiker poses"]}
+      ],
+      "check": "Traverse the snow pass with visible equipment, joint motion, shadows and snow relief."
+    },
+    {
+      "name": "Rescue",
+      "work": [
+        {"owner": "gameplay", "reads": ["hiker poses", "lit valley"], "writes": ["escort state"]},
+        {"owner": "save", "reads": ["escort state"], "writes": ["restored escort"]},
+        {"owner": "playtest", "reads": ["restored escort"], "writes": ["route captures"]}
+      ],
+      "check": "Restore the saved escort after moving away. Reach the hut together and restart."
+    }
+  ],
+  "unreal": {
+    "resolution": [1280, 720],
+    "events": ["early", "relay", "climber", "reload", "complete", "restart"],
+    "captures": ["ridge", "escort", "complete"],
+    "maps": {"diff": 8192, "nor_dx": 8192, "rough": 8192},
+    "minimum": {"frames": 120, "largest": 300000, "triangles": 1500000, "speed_cm_s": 430, "foot_cm": 100},
+    "fps": 30
+  }
+}
