@@ -1,0 +1,79 @@
+"""Exercise the project installer and activation in temporary game folders."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parent
+BRIEF = """## Vision
+Rescue climbers in a storm.
+## Gameplay
+Navigate, stabilize, return to base.
+## World
+One 1.8 km ridge with two shelters.
+## Quality
+Check boot contact on steep slopes.
+## Implementation
+Godot desktop with keyboard controls.
+## Milestones
+1. Build a path and walk it end to end.
+2. Add the rescue and verify delivery at base.
+## Acceptance
+Complete a rescue and restart.
+"""
+
+
+class Workflow(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.project = Path(temp.name)
+        self.brief = self.project / "brief.md"
+        self.brief.write_text(BRIEF, encoding="utf-8")
+        self.clients = [self.project / folder / "skills" for folder in (".agents", ".claude")]
+        self.outputs = [client / "game-build/SKILL.md" for client in self.clients]
+
+    def invoke(self, *args, success=True):
+        result = subprocess.run([sys.executable, *args], cwd=self.project, capture_output=True)
+        self.assertEqual(result.returncode == 0, success, result.stderr)
+
+    def test_both(self):
+        install = (ROOT / "install.py", ".")
+        self.invoke(*install)
+        self.invoke(*install)
+        activate = (self.clients[1] / "game-director/activate.py", self.brief)
+        self.invoke(*activate, success=False)
+        self.brief.write_text("## Vision", encoding="utf-8")
+        self.invoke(*activate, "--approved", success=False)
+        self.assertFalse(any(path.exists() for path in self.outputs))
+        self.brief.write_text(BRIEF, encoding="utf-8")
+        self.invoke(*activate, "--approved")
+        self.invoke(*activate, "--approved")
+        for path in self.outputs:
+            self.assertIn(BRIEF, path.read_text(encoding="utf-8"))
+        self.brief.write_text(BRIEF.replace("ridge", "valley"), encoding="utf-8")
+        self.invoke(*activate, "--approved", success=False)
+        self.invoke(*activate, "--approved", "--revise")
+        first, second = self.outputs
+        self.assertIn(b"valley", first.read_bytes())
+        self.assertEqual(first.read_bytes(), second.read_bytes())
+        second.write_bytes(second.read_bytes() + b"manual edits")
+        self.brief.write_text(BRIEF, encoding="utf-8")
+        self.invoke(*activate, "--approved", "--revise", success=False)
+        self.assertIn(b"valley", first.read_bytes())
+        self.assertTrue(second.read_bytes().endswith(b"manual edits"))
+
+    def test_single(self):
+        for name, client in zip(("codex", "claude"), self.clients):
+            self.invoke(ROOT / "install.py", ".", "--client", name)
+            self.assertFalse((client / "game-build").exists())
+            options = [] if name == "codex" else ["--client", name]
+            self.invoke(client / "game-director/activate.py", self.brief, "--approved", *options)
+            if name == "codex":
+                self.assertFalse(self.outputs[1].exists())
+            self.assertTrue((client / "game-build/SKILL.md").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
